@@ -14,6 +14,10 @@ updates:
     directory: /.github/actions/deploy-s3-docker
     schedule:
       interval: monthly
+    groups:
+      # boto3 requires a matching botocore, so they must be bumped in the same PR
+      boto:
+        patterns: [boto3, botocore]
 
   - package-ecosystem: docker
     directory: /.github/actions/deploy-s3-docker
